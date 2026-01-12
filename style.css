@@ -1,33 +1,173 @@
+/* 1. ИМПОРТ ВСЕГДА В ПЕРВОЙ СТРОКЕ */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap');
+
 body {
-  background: #0f172a;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding-top: 60px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    /* Градиентный фон для глубины */
+    background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+    color: #ffffff;
+    /* Теперь шрифт применится ко всему тексту */
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Эффект старого монитора (линия сканирования) */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 10;
 }
 
 h1 {
-  color: #38bdf8;
-  font-size: 36px;
+    font-size: 2.5rem;
+    letter-spacing: 15px;
+    text-transform: uppercase;
+    margin: 0;
+    background: linear-gradient(to right, #00ffcc, #0077ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* Анимация свечения */
+    animation: glow 2s ease-in-out infinite alternate;
 }
 
 p {
-  font-size: 18px;
+    font-size: 1.2rem;
+    letter-spacing: 10px;
+    color: #444;
+    margin-bottom: 30px;
 }
+
 .my-button {
-    background-color: #38bdf8; /* Голубой цвет */
-    color: #0f172a;            /* Темный текст */
-    border: none;              /* Убираем стандартную рамку */
-    padding: 12px 24px;        /* Внутренние отступы (высота и ширина) */
-    border-radius: 10px;       /* Закругляем углы */
-    font-weight: bold;         /* Жирный текст */
-    font-size: 16px;           /* Размер текста на кнопке */
-    cursor: pointer;           /* Чтобы при наведении был пальчик */
-    margin-top: 20px;          /* Отступ от текста сверху */
-    transition: 0.3s;          /* Плавность смены цвета */
+    padding: 15px 40px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #00ffcc;
+    background: transparent;
+    border: 1px solid #00ffcc;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Orbitron', sans-serif;
 }
 
 .my-button:hover {
-    background-color: #ffffff; /* Белый цвет при наведении */
-    transform: scale(1.05);    /* Немного увеличится при наведении */
+    background: #00ffcc;
+    color: #000;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.8);
+    transform: scale(1.05);
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px #00ffcc); }
+    to { filter: drop-shadow(0 0 20px #0077ff); }
+}
+body 
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #0f0f0f; /* Глубокий черный */
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+}
+
+/* Стили 
+h1 {
+    font-size: 1.8rem;     /* Уменьшаем размер букв */
+    letter-spacing: 2px;   /* Уменьшаем расстояние между буквами */
+    white-space: nowrap;   /* Оставляем в одну строку */
+    margin-bottom: 20px;
+    display: block;        /* Гарантирует правильное отображение */
+    width: 100%;           /* Растягиваем блок */
+    text-align: center;    /* Центрируем текст */
+}
+
+
+
+/* Стили текста "SOON" */
+p {
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+    color: #888;
+    margin-bottom: 40px;
+}
+
+/* Та самая кнопка, которую "нельзя" нажимать */
+button {
+    padding: 15px 40px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #00ffcc;
+    background: transparent;
+    border: 2px solid #00ffcc;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+}
+
+button:hover {
+    background: #00ffcc;
+    color: #000;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.6);
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+/* Анимация глитча для текста */
+.denied-glitch {
+    animation: glitch 0.3s infinite;
+    text-shadow: 2px 0 #ff0000, -2px 0 #00ffcc;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+#smoke-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Чтобы дым был ЗА текстом WELCOME */
+    pointer-events: none; /* Чтобы дым не мешал кликать на кнопку */
+}
+#smoke-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    filter: blur(30px); /* Это превратит круги в настоящий туман */
+    pointer-events: none;
 }
